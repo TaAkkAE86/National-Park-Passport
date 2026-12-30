@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c30">
+  <title>สมุดบันทึกการเดินทาง · National Park Passport</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) window.tailwind.config = {
+      theme: { extend: { colors: { forest: '#183c30', moss: '#6f8060', paper: '#f5f0e5', ink: '#2b332d', clay: '#9c6245' } } }
+    };
+  </script>
+  <style>
+    :root{--forest:#183c30;--forest2:#244c3c;--paper:#f5f0e5;--paper2:#e9e1d1;--ink:#29352f;--muted:#758077;--clay:#9c6245;--line:#d8d0c0}
+    *{box-sizing:border-box} body{margin:0;background:#f5f0e5;color:var(--ink);font-family:Tahoma,"Noto Sans Thai",sans-serif}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    .paper-grain{background-color:var(--paper);background-image:radial-gradient(#9c8b6a12 .65px,transparent .65px);background-size:5px 5px}
+    .hero{background:linear-gradient(90deg,rgba(13,36,28,.92),rgba(22,52,40,.75) 58%,rgba(22,52,40,.25)),linear-gradient(135deg,#305944,#8d9a69);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;inset:auto -3% -60px 35%;height:220px;background:linear-gradient(145deg,transparent 30%,#102d23 30% 52%,transparent 52%),linear-gradient(35deg,transparent 27%,#294b36 27% 62%,transparent 62%);opacity:.62;pointer-events:none}
+    .card{background:#fffdf8;border:1px solid #e6dece;border-radius:16px;box-shadow:0 6px 20px #423b2d0b;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #423b2d14}
+    .cover{height:166px;position:relative;overflow:hidden;background:#d9dfcf}
+    .cover img{display:block;width:100%;height:100%;object-fit:cover}
+    .tag{border:1px solid #d8d0c0;background:#f5f0e5;color:#45604e}
+    .stamp{width:128px;height:128px;border:3px double currentColor;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-12deg);font-weight:800;line-height:1.35;letter-spacing:.04em;opacity:.86;box-shadow:inset 0 0 0 5px currentColor,inset 0 0 0 7px #fff8}
+    .stamp.blue{color:#235985}.stamp.red{color:#a3483a}
+    .stamp-small{width:86px;height:86px;border-width:2px;box-shadow:inset 0 0 0 4px currentColor,inset 0 0 0 5px #fff8;font-size:10px}
+    .book-page{background:linear-gradient(90deg,#fffdf7,#f8f2e7);min-height:100%}
+    .book-page.right{background:linear-gradient(90deg,#eee6d6,#fbf8f0)}
+    .book-spine{background:linear-gradient(90deg,#a69372,#e8dfce 22%,#c7b99f 50%,#eee5d5 80%,#a69372);width:14px;flex:none}
+    .rule{background-image:repeating-linear-gradient(transparent 0 31px,#c9c0ae 32px,#c9c0ae 33px);line-height:33px}
+    .hide-scroll::-webkit-scrollbar{display:none}.hide-scroll{scrollbar-width:none}
+    .overlay{background:rgba(15,27,21,.7);backdrop-filter:blur(4px)}
+    .btn-primary{background:var(--forest);color:white}.btn-primary:hover{background:#285440}
+    .focus-ring:focus{outline:3px solid #b6cba8;outline-offset:2px}
+    @media(max-width:700px){.hero:after{left:10%;opacity:.25}.cover{height:150px}.book-spine{width:7px}.stamp{width:105px;height:105px}.detail-grid{display:block}.detail-grid .book-page{min-height:auto}.mobile-wide{width:100%}}
+    /* Small utility fallback keeps the app usable when the optional Tailwind CDN is offline. */
+    .max-w-7xl{max-width:80rem}.max-w-5xl{max-width:64rem}.max-w-2xl{max-width:42rem}.mx-auto{margin-left:auto;margin-right:auto}
+    .flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.block{display:block}.hidden{display:none!important}.relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}
+    .items-center{align-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.shrink-0{flex-shrink:0}.flex-1{flex:1 1 0%}.flex-wrap{flex-wrap:wrap}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}
+    .w-full{width:100%}.h-full{height:100%}.h-10{height:2.5rem}.w-10{width:2.5rem}.max-h-\[96vh\]{max-height:96vh}.overflow-hidden{overflow:hidden}.overflow-auto{overflow:auto}
+    .px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+    .p-4{padding:1rem}.p-5{padding:1.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}
+    .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.border{border:1px solid #ded6c6}.border-t{border-top:1px solid #ded6c6}
+    .text-center{text-align:center}.text-right{text-align:right}.font-bold{font-weight:700}.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}.leading-5{line-height:1.25rem}.leading-6{line-height:1.5rem}.leading-7{line-height:1.75rem}
+    .bg-white{background:#fff}.bg-forest{background:var(--forest)}.bg-paper{background:var(--paper)}.text-white{color:#fff}.text-forest{color:var(--forest)}.text-stone-500{color:#78716c}.text-stone-600{color:#57534e}.text-stone-400{color:#a8a29e}
+    .shadow{box-shadow:0 1px 5px #0002}.shadow-lg{box-shadow:0 10px 20px #0002}.shadow-2xl{box-shadow:0 20px 30px #0003}.cursor-pointer{cursor:pointer}.no-underline{text-decoration:none}
+    @media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:text-5xl{font-size:3rem}.sm\:text-base{font-size:1rem}.sm\:p-7{padding:1.75rem}.sm\:h-60{height:15rem}}
+    @media(min-width:768px){.md\:grid-cols-\[1fr_14px_1fr\]{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}.md\:block{display:block}}
+    @media(min-width:1024px){.lg\:grid-cols-\[1\.4fr_1fr\]{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:639px){.sm\:hidden{display:none}.sm\:grid-cols-\[minmax\(200px\,1fr\)_190px_180px\]{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="bg-forest text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 no-underline text-white" aria-label="หน้าหลัก">
+        <span class="w-10 h-10 rounded-full border border-amber-100/50 bg-white/10 grid place-items-center text-xl">✦</span>
+        <span><span class="block text-[11px] tracking-[.22em] text-emerald-100/70">THAILAND NATIONAL PARKS</span><strong class="text-sm sm:text-base">สมุดพาสปอร์ตอุทยานฯ</strong></span>
+      </a>
+      <div class="flex gap-2">
+        <button id="exportBtn" class="focus-ring rounded-lg border border-white/25 px-3 py-2 text-xs sm:text-sm hover:bg-white/10">↓ <span class="hidden sm:inline">สำรองข้อมูล</span><span class="sm:hidden">Export</span></button>
+        <button id="importBtn" class="focus-ring rounded-lg bg-paper text-forest px-3 py-2 text-xs sm:text-sm font-bold hover:bg-white">↑ <span class="hidden sm:inline">นำเข้าข้อมูล</span><span class="sm:hidden">Import</span></button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14 relative z-[1]">
+      <div class="max-w-2xl">
+        <div class="text-emerald-100/80 text-xs tracking-[.22em] mb-3">บันทึกเส้นทาง · สะสมความทรงจำ</div>
+        <h1 class="text-3xl sm:text-5xl font-bold leading-tight">ทุกการเดินทาง<br><span class="text-amber-100">มีตราประทับของเรา</span></h1>
+        <p class="mt-4 max-w-xl text-sm sm:text-base leading-7 text-white/80">พาสปอร์ตดิจิทัลสำหรับคนรักธรรมชาติ เก็บรอยประทับและเรื่องราวจากอุทยานแห่งชาติทั่วไทยไว้ในเล่มเดียว</p>
+        <a href="#parks" class="inline-flex mt-6 rounded-xl bg-paper px-5 py-3 text-sm font-bold text-forest shadow-lg hover:bg-white">เปิดสมุดเดินทาง <span class="ml-2">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <section aria-label="สรุปการเดินทาง" class="grid lg:grid-cols-[1.4fr_1fr] gap-4 mb-8">
+      <div class="rounded-2xl bg-white border border-[#e6dece] p-5 sm:p-6 flex items-center gap-5">
+        <div class="relative w-[92px] h-[92px] shrink-0">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100" aria-label="เปอร์เซ็นต์การเดินทาง">
+            <circle cx="50" cy="50" r="43" fill="none" stroke="#e9e1d1" stroke-width="8"/>
+            <circle id="progressRing" cx="50" cy="50" r="43" fill="none" stroke="#55795d" stroke-width="8" stroke-linecap="round" stroke-dasharray="270.18" stroke-dashoffset="270.18"/>
+          </svg>
+          <div class="absolute inset-0 grid place-items-center text-center"><div><strong id="percentText" class="text-xl">0%</strong><span class="block text-[9px] text-stone-500">สะสมแล้ว</span></div></div>
+        </div>
+        <div class="flex-1">
+          <div class="text-xs tracking-widest text-stone-500">PASSPORT PROGRESS</div>
+          <div class="mt-1 flex items-baseline gap-2"><strong id="visitedCount" class="text-3xl text-forest">0</strong><span class="text-sm text-stone-500">/ 156 แห่ง</span></div>
+          <div class="mt-3 h-2 rounded-full bg-[#eee8dc] overflow-hidden"><div id="progressBar" class="h-full rounded-full bg-[#66836a] transition-all" style="width:0%"></div></div>
+          <div id="progressHint" class="mt-2 text-xs text-stone-500">พร้อมออกเดินทางครั้งแรกหรือยัง?</div>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-[#e9e4d7] border border-[#ded6c4] p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div><div class="text-xs tracking-widest text-stone-500">YOUR TRAIL</div><h2 class="font-bold text-lg">รอยทางแต่ละภูมิภาค</h2></div>
+          <span class="text-xl">🧭</span>
+        </div>
+        <div id="regionStats" class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3"></div>
+      </div>
+    </section>
+
+    <section id="parks">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div><div class="text-xs tracking-[.18em] text-clay">สมุดสะสมตราประทับ</div><h2 class="text-2xl font-bold text-forest">เลือกอุทยานเพื่อเปิดหน้าพาสปอร์ต</h2></div>
+        <div id="resultCount" class="text-sm text-stone-500"></div>
+      </div>
+      <div class="grid sm:grid-cols-[minmax(200px,1fr)_190px_180px] gap-2.5 mb-5">
+        <label class="relative"><span class="sr-only">ค้นหาอุทยานหรือจังหวัด</span><span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">⌕</span><input id="searchInput" type="search" placeholder="ค้นหาชื่ออุทยาน หรือจังหวัด..." class="focus-ring w-full rounded-xl border border-[#ded6c6] bg-white py-3 pl-9 pr-3 text-sm"></label>
+        <label><span class="sr-only">เลือกภูมิภาค</span><select id="regionFilter" class="focus-ring w-full rounded-xl border border-[#ded6c6] bg-white py-3 px-3 text-sm"><option value="">ทุกภูมิภาค</option></select></label>
+        <label><span class="sr-only">สถานะการเดินทาง</span><select id="visitedFilter" class="focus-ring w-full rounded-xl border border-[#ded6c6] bg-white py-3 px-3 text-sm"><option value="all">ทุกสถานะ</option><option value="visited">ไปมาแล้ว</option><option value="unvisited">ยังไม่เคยไป</option></select></label>
+      </div>
+      <div id="parkGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-stone-300 bg-white/50 p-10 text-center text-stone-500">ไม่พบอุทยานที่ตรงกับการค้นหา ลองเปลี่ยนตัวกรองดูนะ</div>
+      <p class="mt-5 text-xs leading-5 text-stone-500">ขณะนี้มีตัวอย่าง 20 แห่งจากอุทยานแห่งชาติไทย 156 แห่ง โครงสร้างข้อมูลในไฟล์สามารถเพิ่มอุทยานต่อได้ · ตรวจสอบเวลาเปิดและข้อมูลการเดินทางกับอุทยานก่อนออกเดินทาง</p>
+    </section>
+  </main>
+  <footer class="border-t border-[#ded6c6] mt-8 py-5 text-center text-xs text-stone-500">ทำไว้เพื่อเก็บความทรงจำ · ข้อมูลเช็กอินจัดเก็บในอุปกรณ์นี้</footer>
+
+  <div id="modal" class="overlay fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-5xl max-h-[96vh] overflow-auto rounded-2xl shadow-2xl">
+      <button id="closeModal" class="focus-ring absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-xl text-forest shadow" aria-label="ปิดหน้าต่าง">×</button>
+      <div id="bookContent" class="detail-grid grid md:grid-cols-[1fr_14px_1fr] overflow-hidden rounded-2xl paper-grain"></div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-forest px-4 py-3 text-sm text-white shadow-xl opacity-0 pointer-events-none transition-opacity" role="status"></div>
+
+  <script>
+    // เพิ่มรายการอุทยานได้ที่ array นี้; ภาพโปสการ์ดสร้างเป็น SVG ภายในไฟล์ จึงไม่ต้องพึ่งภาพจากภายนอก
+    const parks = [
+      {id:'khao-yai',name:'เขาใหญ่',province:'นครราชสีมา / ปราจีนบุรี',region:'อีสาน',hours:'06:00 – 18:00 น.',closed:'ปิดเส้นทางศึกษาธรรมชาติบางเส้นทางตามฤดูกาล',phone:'0860926527',highlights:'น้ำตกเหวสุวัต · ผาเดียวดาย · ส่องสัตว์กลางคืน',stay:'มีลานกางเต็นท์และบ้านพักอุทยาน',scene:'mountain',color:'#71916c'},
+      {id:'doi-inthanon',name:'ดอยอินทนนท์',province:'เชียงใหม่',region:'เหนือ',hours:'05:00 – 18:00 น.',closed:'ไม่มีประกาศปิดประจำปี (ตรวจสอบก่อนเดินทาง)',phone:'053286729',highlights:'ยอดดอยสูงสุด · กิ่วแม่ปาน · น้ำตกวชิรธาร',stay:'มีลานกางเต็นท์และบ้านพัก',scene:'peak',color:'#6e8990'},
+      {id:'doi-suthep-pui',name:'ดอยสุเทพ–ปุย',province:'เชียงใหม่',region:'เหนือ',hours:'05:00 – 20:00 น.',closed:'เส้นทางธรรมชาติอาจปิดชั่วคราวช่วงฝน',phone:'053210244',highlights:'พระธาตุดอยสุเทพ · พระตำหนักภูพิงค์ · น้ำตกมณฑาธาร',stay:'มีบ้านพักและพื้นที่กางเต็นท์บางจุด',scene:'forest',color:'#718a6a'},
+      {id:'doi-pha-hom-pok',name:'ดอยผ้าห่มปก',province:'เชียงใหม่',region:'เหนือ',hours:'08:00 – 18:00 น. (จุดกางเต็นท์เปิดตามกำหนด)',closed:'ยอดดอยอาจปิดช่วงฤดูฝน',phone:'053453517',highlights:'ยอดดอยผ้าห่มปก · บ่อน้ำพุร้อนฝาง · ทะเลหมอก',stay:'ลานกางเต็นท์กิ่วลมและบ้านพัก',scene:'peak',color:'#74858a'},
+      {id:'phu-hin-rong-kla',name:'ภูหินร่องกล้า',province:'พิษณุโลก',region:'เหนือ',hours:'06:00 – 18:00 น.',closed:'ตรวจสอบการเปิดเส้นทางตามฤดูกาล',phone:'055356602',highlights:'ลานหินปุ่ม · ผาชูธง · โรงเรียนการเมืองการทหาร',stay:'มีลานกางเต็นท์และบ้านพัก',scene:'stone',color:'#718c7c'},
+      {id:'phu-kradueng',name:'ภูกระดึง',province:'เลย',region:'อีสาน',hours:'08:00 – 13:00 น. (ขึ้นเขา)',closed:'ปิดฟื้นฟู 1 มิ.ย. – 30 ก.ย. โดยทั่วไป',phone:'042810833',highlights:'ผานกแอ่น · ผาหล่มสัก · น้ำตกวังกวาง',stay:'มีบ้านพักและลานกางเต็นท์บนยอดภู',scene:'peak',color:'#879276'},
+      {id:'pha-taem',name:'ผาแต้ม',province:'อุบลราชธานี',region:'อีสาน',hours:'06:00 – 18:00 น.',closed:'ไม่มีประกาศปิดประจำปี',phone:'045252581',highlights:'ภาพเขียนสีก่อนประวัติศาสตร์ · เสาเฉลียง · ผาชะนะได',stay:'มีลานกางเต็นท์และบ้านพัก',scene:'cliff',color:'#ae9070'},
+      {id:'phu-reua',name:'ภูเรือ',province:'เลย',region:'อีสาน',hours:'05:00 – 18:00 น.',closed:'ไม่มีประกาศปิดประจำปี',phone:'042884144',highlights:'ยอดภูเรือ · ผาโหล่นน้อย · สวนหินพาลี',stay:'มีลานกางเต็นท์และบ้านพัก',scene:'peak',color:'#87967a'},
+      {id:'erawan',name:'เอราวัณ',province:'กาญจนบุรี',region:'ตะวันตก',hours:'08:00 – 16:30 น.',closed:'น้ำตกชั้นบนปิดรับนักท่องเที่ยวตามเวลาที่กำหนด',phone:'034574222',highlights:'น้ำตกเอราวัณ 7 ชั้น · ถ้ำพระธาตุ · เส้นทางศึกษาธรรมชาติ',stay:'มีบ้านพักและลานกางเต็นท์',scene:'waterfall',color:'#62a4a0'},
+      {id:'sai-yok',name:'ไทรโยค',province:'กาญจนบุรี',region:'ตะวันตก',hours:'08:00 – 16:30 น.',closed:'ไม่มีประกาศปิดประจำปี',phone:'034686024',highlights:'น้ำตกไทรโยคน้อย · น้ำตกไทรโยคใหญ่ · ล่องแพแม่น้ำแควน้อย',stay:'มีบ้านพัก แพพัก และลานกางเต็นท์',scene:'waterfall',color:'#548d7d'},
+      {id:'kaeng-krachan',name:'แก่งกระจาน',province:'เพชรบุรี',region:'ตะวันตก',hours:'05:00 – 18:00 น.',closed:'เส้นทางพะเนินทุ่งมีช่วงปิดฟื้นฟู โปรดตรวจสอบประกาศ',phone:'032459293',highlights:'พะเนินทุ่ง · ทะเลสาบแก่งกระจาน · น้ำตกทอทิพย์',stay:'มีลานกางเต็นท์และบ้านพักหลายจุด',scene:'lake',color:'#668e85'},
+      {id:'khao-sok',name:'เขาสก',province:'สุราษฎร์ธานี',region:'ใต้',hours:'08:00 – 17:00 น.',closed:'เส้นทางเดินป่าบางแห่งปิดตามสภาพอากาศ',phone:'077395139',highlights:'เขื่อนเชี่ยวหลาน · ถ้ำปะการัง · เส้นทางป่าดิบชื้น',stay:'มีแพพักในอ่างเก็บน้ำและที่พักบริเวณที่ทำการ',scene:'lake',color:'#3f8074'},
+      {id:'similan',name:'หมู่เกาะสิมิลัน',province:'พังงา',region:'ใต้',hours:'08:00 – 16:00 น. (เรือเข้าออกตามรอบ)',closed:'ปิดเกาะโดยทั่วไป 16 พ.ค. – 14 ต.ค.',phone:'076453272',highlights:'เกาะแปด · หินเรือใบ · แนวปะการังและจุดดำน้ำ',stay:'ไม่มีพักค้างคืนบนเกาะ; ไปแบบเช้าเย็นกลับ',scene:'island',color:'#55a2a3'},
+      {id:'ao-phang-nga',name:'อ่าวพังงา',province:'พังงา',region:'ใต้',hours:'08:30 – 16:30 น.',closed:'ไม่มีประกาศปิดประจำปี',phone:'076412188',highlights:'เขาตะปู · เกาะปันหยี · ถ้ำลอด',stay:'ที่พักบนเกาะปันหยีและพื้นที่ใกล้เคียง',scene:'island',color:'#5d9d9a'},
+      {id:'tarutao',name:'ตะรุเตา',province:'สตูล',region:'ใต้',hours:'08:00 – 16:00 น.',closed:'เกาะอาดัง–ราวีปิดโดยทั่วไป 16 พ.ค. – 14 ต.ค.',phone:'074783485',highlights:'อ่าวตะโละวาว · เกาะหลีเป๊ะ · อ่าวพันเตมะละกา',stay:'มีบ้านพักและลานกางเต็นท์บนเกาะตะรุเตา',scene:'island',color:'#539294'},
+      {id:'khao-sam-roi-yot',name:'เขาสามร้อยยอด',province:'ประจวบคีรีขันธ์',region:'กลาง',hours:'08:00 – 16:30 น.',closed:'ถ้ำพระยานครอาจปิดชั่วคราวเมื่อสภาพอากาศไม่เอื้อ',phone:'032821568',highlights:'ถ้ำพระยานคร · บึงบัว · หาดสามพระยา',stay:'มีลานกางเต็นท์และที่พักโดยรอบ',scene:'wetland',color:'#679593'},
+      {id:'khao-laem',name:'เขาแหลม',province:'กาญจนบุรี',region:'ตะวันตก',hours:'08:00 – 16:30 น.',closed:'ไม่มีประกาศปิดประจำปี',phone:'034591043',highlights:'เขื่อนวชิราลงกรณ · สะพานมอญ · จุดชมวิวป้อมปี่',stay:'มีบ้านพักและลานกางเต็นท์ป้อมปี่',scene:'lake',color:'#588a7e'},
+      {id:'khao-chamao',name:'เขาชะเมา–เขาวง',province:'ระยอง',region:'ตะวันออก',hours:'08:00 – 16:30 น.',closed:'น้ำตกอาจปิดช่วงฝนตกหนัก',phone:'038894378',highlights:'น้ำตกเขาชะเมา · ถ้ำเขาวง · ธารน้ำใส',stay:'มีลานกางเต็นท์และบ้านพัก',scene:'waterfall',color:'#629077'},
+      {id:'mu-ko-chang',name:'หมู่เกาะช้าง',province:'ตราด',region:'ตะวันออก',hours:'08:00 – 16:30 น.',closed:'เกาะรังปิดโดยทั่วไป 1 มิ.ย. – 30 ก.ย.',phone:'039555508',highlights:'น้ำตกคลองพลู · เกาะรัง · หาดทรายขาว',stay:'มีบ้านพักและพื้นที่กางเต็นท์บางจุด',scene:'island',color:'#4c8f89'},
+      {id:'kui-buri',name:'กุยบุรี',province:'ประจวบคีรีขันธ์',region:'กลาง',hours:'14:00 – 18:00 น. (ชมสัตว์ป่า)',closed:'กิจกรรมชมสัตว์ขึ้นกับสภาพอากาศ',phone:'032646292',highlights:'ชมช้างป่า · กระทิง · จุดชมวิวโป่งสลัดได',stay:'มีพื้นที่พักแรมบริเวณที่ทำการ',scene:'savanna',color:'#9b986b'}
+    ];
+    const regions=['เหนือ','อีสาน','กลาง','ตะวันออก','ตะวันตก','ใต้'];
+    const STORAGE_KEY='national-park-passport-v1';
+    let records=loadRecords(), activePark=null, toastTimer;
+    function loadRecords(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(e){return {}}}
+    function saveRecords(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records))}catch(e){showToast('บันทึกไม่สำเร็จ: พื้นที่จัดเก็บของเบราว์เซอร์อาจเต็ม')}}
+    function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function postcard(p){
+      const sky=p.color, scene=p.scene;
+      const water=['waterfall','lake','island','wetland'].includes(scene);
+      let terrain='';
+      if(scene==='waterfall') terrain='<path d="M0 150 Q60 120 112 141 Q170 115 230 142 Q300 120 400 145V220H0Z" fill="#284c3c"/><path d="M214 111h23l-5 56h-14z" fill="#d8eee0"/><path d="M206 166q18-17 37 0l19 31h-75z" fill="#80c0b0"/>';
+      else if(scene==='island') terrain='<path d="M0 142Q68 132 105 145T215 138T400 146V220H0Z" fill="#2f807f"/><path d="M78 142q40-96 82 0zM233 144q45-112 90 0z" fill="#395b44"/><path d="M0 178q120-20 240 0t160 0v42H0z" fill="#d7bb8d"/>';
+      else if(scene==='wetland') terrain='<path d="M0 157Q80 125 165 152t235-3v71H0Z" fill="#498a84"/><path d="M0 184Q95 158 180 184t220-3v39H0Z" fill="#d2c292"/><path d="M42 135q30-65 60 0M291 140q26-77 52 0" fill="#49674b"/>';
+      else if(scene==='savanna') terrain='<path d="M0 142q90-35 177 2t223-8v84H0Z" fill="#667a4a"/><path d="M0 177q120-28 250 0t150-3v46H0Z" fill="#b3975c"/><path d="M282 144v-30m0 15q-21-26-33-10m33 8q18-28 35-10" stroke="#364a36" stroke-width="8" fill="none"/>';
+      else if(scene==='cliff') terrain='<path d="M0 142 90 86l74 53 73-88 82 75 81-50v144H0Z" fill="#526f58"/><path d="m205 52 29 45-37-4z" fill="#ded0ab"/><path d="M0 169q100-30 200 1t200-5v55H0Z" fill="#a88c62"/>';
+      else if(scene==='stone') terrain='<path d="M0 153q78-30 140 0t130-1q70-31 130 0v68H0Z" fill="#3e6952"/><path d="m60 147 42-45 38 44zm128 0 44-62 42 61zm109 0 33-38 32 40z" fill="#b9a789"/>';
+      else terrain='<path d="M0 166 75 88l51 48 73-98 81 104 52-58 68 78v58H0Z" fill="#355b45"/><path d="m164 112 35-74 42 74z" fill="#d7d1b7"/><path d="M0 183q82-27 165 0t235-3v40H0Z" fill="#718563"/>';
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="#d9d9b8"/></linearGradient></defs><rect width="400" height="220" fill="url(#s)"/><circle cx="319" cy="43" r="21" fill="#f3d9a1" opacity=".85"/><path d="M0 122q49-19 97 0t96-2t102 5t105-4v22H0Z" fill="#dfe4d2" opacity=".35"/>${terrain}<path d="M0 205h400v15H0Z" fill="#183c30" opacity=".8"/><text x="17" y="215" fill="#fffdf3" font-family="sans-serif" font-size="9" letter-spacing="2">THAILAND · NATIONAL PARK PASSPORT</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+    }
+    function visited(id){return !!records[id]?.visited}
+    function renderStats(){
+      const count=parks.filter(p=>visited(p.id)).length, pct=Math.min(100,count/156*100);
+      document.getElementById('visitedCount').textContent=count;
+      document.getElementById('percentText').textContent=`${pct.toFixed(1)}%`;
+      document.getElementById('progressBar').style.width=`${pct}%`;
+      document.getElementById('progressRing').style.strokeDashoffset=270.18-(270.18*pct/100);
+      document.getElementById('progressHint').textContent=count?`บันทึกแล้ว ${count} แห่ง · อีก ${156-count} แห่งรอให้คุณไปค้นพบ`:'พร้อมออกเดินทางครั้งแรกหรือยัง?';
+      document.getElementById('regionStats').innerHTML=regions.map(r=>{
+        const total=parks.filter(p=>p.region===r).length, done=parks.filter(p=>p.region===r&&visited(p.id)).length, w=total?done/total*100:0;
+        return `<div><div class="flex justify-between gap-2 text-xs mb-1"><span>${r}</span><span class="text-stone-500">${done}/${total}</span></div><div class="h-1.5 rounded-full bg-white/70 overflow-hidden"><div class="h-full bg-[#66836a]" style="width:${w}%"></div></div></div>`;
+      }).join('');
+    }
+    function renderParks(){
+      const q=document.getElementById('searchInput').value.trim().toLocaleLowerCase('th'), region=document.getElementById('regionFilter').value, filter=document.getElementById('visitedFilter').value;
+      const list=parks.filter(p=>(!q||`${p.name} ${p.province}`.toLocaleLowerCase('th').includes(q))&&(!region||p.region===region)&&(filter==='all'||(filter==='visited'?visited(p.id):!visited(p.id))));
+      document.getElementById('resultCount').textContent=`แสดง ${list.length} จาก ${parks.length} แห่ง`;
+      document.getElementById('emptyState').classList.toggle('hidden',list.length>0);
+      document.getElementById('parkGrid').innerHTML=list.map(p=>`<article class="card overflow-hidden cursor-pointer focus-within:ring-2 focus-within:ring-moss" tabindex="0" role="button" aria-label="เปิดรายละเอียด ${esc(p.name)}" data-park="${p.id}">
+        <div class="cover"><img src="${postcard(p)}" alt="ภาพโปสการ์ดทิวทัศน์ ${esc(p.name)}"><span class="absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold bg-white/90 text-forest">${esc(p.region)}</span>${visited(p.id)?`<div class="absolute right-3 top-3 stamp stamp-small blue"><span>VISITED</span><span>${esc(records[p.id].date||'')}</span></div>`:''}</div>
+        <div class="p-4"><div class="flex items-start justify-between gap-2"><h3 class="font-bold text-lg text-forest">${esc(p.name)}</h3><span class="text-[11px] text-stone-400 whitespace-nowrap">${visited(p.id)?'✓ เช็กอินแล้ว':'ยังไม่ไป'}</span></div><div class="mt-1 text-xs text-stone-500">📍 ${esc(p.province)}</div><p class="mt-3 text-xs leading-5 text-stone-600 line-clamp-2">${esc(p.highlights)}</p><div class="mt-4 pt-3 border-t border-[#eee8dc] flex justify-between text-[11px] text-stone-500"><span>◷ ${esc(p.hours)}</span><span class="text-forest font-bold">เปิดพาสปอร์ต →</span></div></div>
+      </article>`).join('');
+    }
+    function renderModal(p){
+      activePark=p; const r=records[p.id]||{}, date=r.date||'';
+      document.getElementById('bookContent').innerHTML=`<section class="book-page p-5 sm:p-7">
+        <div class="text-[10px] tracking-[.2em] text-clay">NATIONAL PARK · FIELD NOTES</div>
+        <h2 id="modalTitle" class="mt-2 text-3xl font-bold text-forest">${esc(p.name)}</h2>
+        <div class="mt-1 text-sm text-stone-500">📍 ${esc(p.province)} · ภูมิภาค${esc(p.region)}</div>
+        <div class="mt-5 rounded-xl overflow-hidden border border-[#d9d0bf] shadow-sm"><img class="w-full h-48 sm:h-60 object-cover" src="${postcard(p)}" alt="ภาพโปสการ์ด ${esc(p.name)}"></div>
+        <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+          <div class="rounded-lg bg-[#f0eadc] p-3"><div class="text-[10px] tracking-wider text-stone-500">เวลาเปิดทำการ</div><strong class="mt-1 block">${esc(p.hours)}</strong></div>
+          <div class="rounded-lg bg-[#f0eadc] p-3"><div class="text-[10px] tracking-wider text-stone-500">โทรศัพท์ที่ทำการ</div><a class="mt-1 block font-bold text-forest underline decoration-[#9eae8d]" href="tel:${esc(p.phone)}">${esc(p.phone)}</a></div>
+        </div>
+        <div class="mt-3 text-xs leading-5 text-stone-600"><strong class="text-ink">ช่วงปิด / หมายเหตุ:</strong> ${esc(p.closed)}</div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a class="btn-primary focus-ring rounded-lg px-4 py-2.5 text-xs font-bold no-underline" href="tel:${esc(p.phone)}">☎ โทรออกทันที</a>
+          <a class="focus-ring rounded-lg border border-[#cfc5b2] bg-white px-4 py-2.5 text-xs font-bold text-forest no-underline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.province+' Thailand')}">⌖ เปิดแผนที่ Google Maps</a>
+        </div>
+        <div class="mt-5 border-t border-[#d8d0c0] pt-4 text-sm"><div class="font-bold text-forest">จุดเด่นในเส้นทาง</div><p class="mt-1 text-stone-600 leading-6">${esc(p.highlights)}</p><div class="mt-2 font-bold text-forest">ที่พักและสิ่งอำนวยความสะดวก</div><p class="mt-1 text-stone-600 leading-6">${esc(p.stay)}</p></div>
+        <div class="mt-4 text-[10px] text-stone-500">* เวลาและการให้บริการอาจเปลี่ยนตามฤดูกาล ควรตรวจสอบประกาศทางการก่อนเดินทาง</div>
+      </section>
+      <div class="book-spine hidden md:block" aria-hidden="true"></div>
+      <section class="book-page right p-5 sm:p-7">
+        <div class="flex justify-between items-start gap-3"><div><div class="text-[10px] tracking-[.2em] text-clay">MEMORIES · ENTRY ${String(parks.indexOf(p)+1).padStart(3,'0')}</div><h3 class="mt-2 text-2xl font-bold text-forest">บันทึกการเดินทาง</h3></div>${r.visited?`<div class="stamp blue shrink-0"><span>THAILAND</span><span>NATIONAL PARK</span><span class="text-sm">${esc(date)}</span><span>VISITED</span></div>`:`<div class="stamp red shrink-0"><span>ยังไม่มี</span><span>ตราประทับ</span><span>ของคุณ</span></div>`}</div>
+        <div class="mt-6 rounded-xl border border-[#d9d0bf] bg-white/60 p-4">
+          <label for="visitDate" class="block text-xs font-bold text-stone-600">วันที่ไปเยือน</label>
+          <input id="visitDate" type="date" value="${esc(date)}" class="focus-ring mt-2 w-full rounded-lg border border-[#d8d0c0] bg-white px-3 py-3 text-sm">
+          <label for="memoryNote" class="mt-4 block text-xs font-bold text-stone-600">ความทรงจำจากทริปนี้</label>
+          <textarea id="memoryNote" maxlength="500" placeholder="อากาศเป็นอย่างไร เจออะไรระหว่างทาง..." class="focus-ring rule mt-2 h-36 w-full resize-y rounded-lg border border-[#d8d0c0] bg-[#fffdf8] px-3 pt-1 text-sm leading-[33px]">${esc(r.note||'')}</textarea>
+          <div class="mt-2 text-right text-[10px] text-stone-400"><span id="noteCount">${(r.note||'').length}</span>/500</div>
+        </div>
+        <button id="stampBtn" class="btn-primary focus-ring mt-4 w-full rounded-xl px-5 py-3.5 text-sm font-bold shadow-md">${r.visited?'✓ อัปเดตรอยประทับ':'✦ ประทับตรา / เช็กอิน'}</button>
+        ${r.visited?`<button id="removeStamp" class="mt-3 w-full rounded-xl border border-[#d4c7b6] bg-transparent py-2.5 text-xs text-stone-500 hover:bg-white">ลบตราประทับนี้</button>`:''}
+        <div class="mt-5 flex items-center gap-2 text-[10px] text-stone-500"><span class="text-lg">✎</span><span>บันทึกไว้ในอุปกรณ์นี้โดยอัตโนมัติ · ใช้งานออฟไลน์ได้</span></div>
+      </section>`;
+      const note=document.getElementById('memoryNote'), dateInput=document.getElementById('visitDate');
+      note.addEventListener('input',()=>{document.getElementById('noteCount').textContent=note.value.length;if(records[p.id]){records[p.id].note=note.value;saveRecords()}});
+      dateInput.addEventListener('change',()=>{if(records[p.id]){records[p.id].date=dateInput.value;saveRecords()}});
+      document.getElementById('stampBtn').addEventListener('click',()=>stamp(p));
+      const remove=document.getElementById('removeStamp'); if(remove)remove.addEventListener('click',()=>{if(confirm(`ลบตราประทับของ ${p.name} หรือไม่?`)){delete records[p.id];saveRecords();renderStats();renderParks();renderModal(p);showToast('ลบตราประทับแล้ว')}});
+    }
+    function stamp(p){
+      const date=document.getElementById('visitDate').value, note=document.getElementById('memoryNote').value.trim();
+      if(!date){showToast('กรุณาเลือกวันที่ไปเยือนก่อนประทับตรา');document.getElementById('visitDate').focus();return}
+      records[p.id]={visited:true,date,note};saveRecords();renderStats();renderParks();renderModal(p);showToast('ประทับตราเรียบร้อย เก็บความทรงจำไว้แล้ว ✦');
+    }
+    function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.remove('opacity-0');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('opacity-0'),2700)}
+    function openPark(id){const p=parks.find(item=>item.id===id);if(!p)return;renderModal(p);const m=document.getElementById('modal');m.classList.remove('hidden');m.classList.add('flex');document.body.style.overflow='hidden';document.getElementById('closeModal').focus()}
+    function closeModal(){const m=document.getElementById('modal');m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow=''}
+    function exportData(){
+      const payload={app:'National Park Passport',version:1,exportedAt:new Date().toISOString(),records};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`national-park-passport-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);showToast('ส่งออกข้อมูลเรียบร้อย');
+    }
+    function importData(file){
+      if(!file)return;const reader=new FileReader();
+      reader.onload=()=>{try{
+        const data=JSON.parse(reader.result), incoming=data?.records;
+        if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+        const valid={};
+        for(const [id,item] of Object.entries(incoming)){
+          if(!parks.some(p=>p.id===id))continue;
+          if(!item||typeof item!=='object'||item.visited!==true||typeof item.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))continue;
+          valid[id]={visited:true,date:item.date,note:typeof item.note==='string'?item.note.slice(0,500):''};
+        }
+        if(!confirm(`นำเข้าข้อมูล ${Object.keys(valid).length} รายการ? ข้อมูลเดิมจะถูกแทนที่`))return;
+        records=valid;saveRecords();renderStats();renderParks();if(activePark)renderModal(activePark);showToast('นำเข้าข้อมูลเรียบร้อย');
+      }catch(e){showToast(`นำเข้าไม่สำเร็จ: ${e.message||'ไฟล์ JSON อ่านไม่ได้'}`)}finally{document.getElementById('importFile').value=''}};
+      reader.onerror=()=>showToast('อ่านไฟล์ไม่สำเร็จ กรุณาลองอีกครั้ง');reader.readAsText(file);
+    }
+    document.getElementById('regionFilter').innerHTML+=regions.map(r=>`<option value="${r}">${r}</option>`).join('');
+    document.getElementById('searchInput').addEventListener('input',renderParks);
+    document.getElementById('regionFilter').addEventListener('change',renderParks);
+    document.getElementById('visitedFilter').addEventListener('change',renderParks);
+    document.getElementById('parkGrid').addEventListener('click',e=>{const card=e.target.closest('[data-park]');if(card)openPark(card.dataset.park)});
+    document.getElementById('parkGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-park]')){e.preventDefault();openPark(e.target.dataset.park)}});
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+    document.getElementById('exportBtn').addEventListener('click',exportData);
+    document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+    document.getElementById('importFile').addEventListener('change',e=>importData(e.target.files[0]));
+    renderStats();renderParks();
+  </script>
+</body>
+</html>
