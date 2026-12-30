@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="พาสปอร์ตอุทยาน">
   <title>สมุดบันทึกการเดินทาง · National Park Passport</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -34,6 +37,24 @@
     .overlay{background:rgba(15,27,21,.7);backdrop-filter:blur(4px)}
     .btn-primary{background:var(--forest);color:white}.btn-primary:hover{background:#285440}
     .focus-ring:focus{outline:3px solid #b6cba8;outline-offset:2px}
+    .welcome-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;gap:18px;padding:24px;background:radial-gradient(ellipse at 50% 8%,#456b4d 0,transparent 58%),linear-gradient(145deg,#102b22,#1c4635);perspective:1200px;transition:opacity .55s ease}
+    .welcome-screen.is-opening{opacity:0;pointer-events:none}
+    .welcome-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:min(88vw,410px);height:min(68svh,560px);min-height:390px;padding:clamp(24px,6vw,42px);overflow:hidden;border:1px solid #b8a47f;border-radius:18px;color:#f5f0e5;background:linear-gradient(145deg,#2c5942,#183c30 72%);box-shadow:0 28px 70px #081a13aa,inset 8px 0 0 #ffffff0b,inset 11px 0 0 #0b241b55;transform-origin:left center;transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .55s ease}
+    .welcome-cover:before{content:"";position:absolute;inset:14px;border:1px solid #e8dfce55;border-radius:10px;pointer-events:none}
+    .welcome-screen.is-opening .welcome-cover{transform:rotateY(-74deg) translateX(-8%);opacity:.2}
+    .welcome-cover > *{position:relative;z-index:1}
+    .cover-kicker{font-size:10px;letter-spacing:.24em;color:#e3d4ad}
+    .cover-emblem{display:grid;place-items:center;align-self:center;width:92px;height:92px;border:1px solid #e8dfce99;border-radius:50%;font-size:38px;color:#e7d8aa;box-shadow:inset 0 0 0 7px #ffffff08}
+    .cover-title{margin:0;font-size:clamp(30px,8vw,42px);line-height:1.55;text-align:center;letter-spacing:.02em}
+    .cover-subtitle{margin:4px 0 0;text-align:center;font-size:13px;line-height:1.8;color:#e4e6d7}
+    .cover-signature{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e8dfce55;padding-top:14px;font-size:10px;letter-spacing:.13em;color:#e3d4ad}
+    .cover-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+    .cover-action{border:1px solid #e6dece;border-radius:12px;padding:12px 20px;font-weight:700;color:var(--forest);background:var(--paper);box-shadow:0 6px 18px #081a1340}
+    .cover-action:hover{background:#fff}
+    .cover-action.secondary{color:#f5f0e5;background:#ffffff12;border-color:#ffffff55;box-shadow:none}
+    .cover-action.secondary:hover{background:#ffffff24}
+    @media(max-height:600px){.welcome-screen{gap:10px;padding:12px}.welcome-cover{height:68svh;min-height:320px;padding:24px}.cover-emblem{width:64px;height:64px;font-size:28px}.cover-title{font-size:30px}}
+    @media(prefers-reduced-motion:reduce){.welcome-screen,.welcome-cover{transition:none}}
     @media(max-width:700px){.hero:after{left:10%;opacity:.25}.cover{height:150px}.book-spine{width:7px}.stamp{width:105px;height:105px}.detail-grid{display:block}.detail-grid .book-page{min-height:auto}.mobile-wide{width:100%}}
     /* Small utility fallback keeps the app usable when the optional Tailwind CDN is offline. */
     .max-w-7xl{max-width:80rem}.max-w-5xl{max-width:64rem}.max-w-2xl{max-width:42rem}.mx-auto{margin-left:auto;margin-right:auto}
@@ -53,8 +74,27 @@
     @media(min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:639px){.sm\:hidden{display:none}.sm\:grid-cols-\[minmax\(200px\,1fr\)_190px_180px\]{grid-template-columns:1fr}}
   </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
+  <main id="bookCover" class="welcome-screen" aria-labelledby="coverTitle">
+    <div class="welcome-cover">
+      <div class="cover-kicker">THAILAND · NATIONAL PARKS</div>
+      <div class="cover-emblem" aria-hidden="true">✦</div>
+      <div>
+        <h1 id="coverTitle" class="cover-title">สมุดพาสปอร์ต<br>อุทยานแห่งชาติ</h1>
+        <p class="cover-subtitle">บันทึกทุกเส้นทาง<br>เก็บทุกความทรงจำ</p>
+      </div>
+      <div class="cover-signature"><span>TRAVEL · NATURE · MEMORIES</span><span>NO. 001</span></div>
+    </div>
+    <div class="cover-actions">
+      <button id="openBookBtn" class="cover-action focus-ring">เปิดสมุดบันทึก <span aria-hidden="true">→</span></button>
+      <button id="installAppBtn" class="cover-action secondary focus-ring hidden">ติดตั้งแอป</button>
+    </div>
+  </main>
+  <div id="appShell" class="hidden">
   <header class="bg-forest text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 no-underline text-white" aria-label="หน้าหลัก">
@@ -131,6 +171,7 @@
   </div>
   <div id="toast" class="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-forest px-4 py-3 text-sm text-white shadow-xl opacity-0 pointer-events-none transition-opacity" role="status"></div>
 
+  </div>
   <script>
     // เพิ่มรายการอุทยานได้ที่ array นี้; ภาพโปสการ์ดสร้างเป็น SVG ภายในไฟล์ จึงไม่ต้องพึ่งภาพจากภายนอก
     const parks = [
@@ -298,7 +339,24 @@
     document.getElementById('exportBtn').addEventListener('click',exportData);
     document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
     document.getElementById('importFile').addEventListener('change',e=>importData(e.target.files[0]));
+    let installPrompt=null;
+    const installButton=document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.classList.remove('hidden')});
+    installButton.addEventListener('click',async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;installButton.classList.add('hidden')});
+    window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.classList.add('hidden')});
+    document.getElementById('openBookBtn').addEventListener('click',()=>{
+      const cover=document.getElementById('bookCover');
+      cover.classList.add('is-opening');
+      window.setTimeout(()=>{
+        cover.classList.add('hidden');
+        const app=document.getElementById('appShell');
+        app.classList.remove('hidden');
+        document.getElementById('parks').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        document.getElementById('searchInput').focus({preventScroll:true});
+      },matchMedia('(prefers-reduced-motion: reduce)').matches?0:560);
+    });
     renderStats();renderParks();
+    if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.error('Service worker registration failed',error)));
   </script>
 </body>
 </html>
